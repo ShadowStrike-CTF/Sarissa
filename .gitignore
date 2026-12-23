@@ -213,3 +213,7 @@ scratch/
 *_Design_Doc_*.md
 *_SPEC_*.md
 *_DRAFT.md
+
+# Local guide and agent files -- not part of the repo
+TEMPLATE_GUIDE.md
+CLAUDE.local.md
