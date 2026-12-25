@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Set manifest: what a challenge set was built from, and with which tool versions."""
 
 from __future__ import annotations

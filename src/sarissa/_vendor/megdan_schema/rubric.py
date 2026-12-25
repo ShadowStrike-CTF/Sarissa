@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Difficulty rubric: four factors (0-3) -> score 0-12 -> tier D1-D5 -> 100-500 points.
 
     score  0-2  -> D1 -> 100

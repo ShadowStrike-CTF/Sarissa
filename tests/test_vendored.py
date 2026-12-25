@@ -31,8 +31,8 @@ def on_disk() -> set[str]:
 def test_vendored_header_pins_tag_and_commit():
     text = MANIFEST.read_text(encoding="utf-8")
     assert "source: https://github.com/ShadowStrike-CTF/megdan-schema" in text
-    assert "tag: v0.1.0" in text
-    assert "commit: b0f182cc807844f875085d95cce2e56562fdfad3" in text
+    assert "tag: v0.1.1" in text
+    assert "commit: da1c5f214f6a6e913d0ed135b1cac8068dcf1a26" in text
 
 
 def test_vendored_hashes_match():
@@ -50,6 +50,6 @@ def test_vendored_contract_version():
     from sarissa._vendor.megdan_schema import __version__
     from sarissa._vendor.megdan_schema.plugin import ENTRY_POINT_GROUPS, PLUGIN_API, Slot
 
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.1.1"
     assert PLUGIN_API == "1.0"
     assert ENTRY_POINT_GROUPS[Slot.PANEL] == "megdan.sarissa.panels"
