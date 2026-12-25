@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Plugin contract (Megdan Plugin Interface Spec v0.1.1).
 
 Every plugin object exposes ``PLUGIN_API``, ``NAME``, ``VERSION`` and ``describe()``, plus

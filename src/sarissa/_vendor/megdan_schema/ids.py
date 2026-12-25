@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Challenge IDs (``MGD-{SET}-{NN}``), set IDs and point-of-entry IDs (``POE-{SET}-{nnnn}``)."""
 
 from __future__ import annotations

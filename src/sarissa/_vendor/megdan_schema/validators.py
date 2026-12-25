@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Pure invariant checks that hosts run on plugin output.
 
 Each check returns a list; an empty list means the invariant holds. Malformed plugin output

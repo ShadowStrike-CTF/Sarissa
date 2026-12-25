@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Write JSON Schema for every model to ``schemas/``.
 
     python -m megdan_schema.export            # write schemas/*.json

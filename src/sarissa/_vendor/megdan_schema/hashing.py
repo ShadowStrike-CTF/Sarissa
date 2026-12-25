@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Algorithm-prefixed hash strings and flag hashing.
 
 Only ``"sha256:{hex}"`` and ``"hmac-sha256:{hex}"`` (64 lowercase hex chars) are valid.

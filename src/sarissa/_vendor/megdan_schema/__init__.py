@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """megdan-schema: shared contracts for the Megdan tools (schemas, validators, pure helpers)."""
 
 from .encoding import encode_b64, encode_hex
@@ -48,7 +49,7 @@ from .validators import (
     check_no_plaintext_flag,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "ENTRY_POINT_GROUPS",

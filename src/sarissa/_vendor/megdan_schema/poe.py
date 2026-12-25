@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Point-of-entry (PoE) record: one findable thing in an extraction."""
 
 from __future__ import annotations

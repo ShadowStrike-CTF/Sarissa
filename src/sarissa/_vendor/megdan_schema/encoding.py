@@ -1,3 +1,4 @@
+# © 2026 ShadowStrike. All rights reserved.
 """Flag encodings used in generated challenges. Single source; hosts vendor this.
 
 Byte-for-byte identical to Poligon's ``android.encode_flag`` (base64) and ``evidence._hex``
