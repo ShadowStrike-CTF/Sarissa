@@ -35,3 +35,13 @@ The trailer names the model that made the commit. Use the line given in the prom
 ## Plan Mode
 
 Use Shift+Tab twice (plan mode) before every prompt. Read the plan. Fix before accepting.
+
+## Manifest
+
+`GET /api/manifest` returns `challenges`, `total` and `manifest_hash`. Each challenge has exactly six
+keys: `id`, `name`, `status`, `category` (`""` if not set), `points` (`0` if not set) and `solved_at`
+(UTC, `null` until solved).
+
+- Never add notes, timers, `created_at` or anything flag-related.
+- Keep `status`: Zapis reads it.
+- Any change to the keys changes every `manifest_hash`.

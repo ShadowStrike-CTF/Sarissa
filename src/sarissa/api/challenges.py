@@ -326,13 +326,23 @@ def session_review(manager: SessionManager = Depends(get_manager)) -> dict[str, 
 
 
 def compute_manifest(challenges: Iterable[dict[str, Any]]) -> dict[str, Any]:
-    """Manifest export: id/name/status only, sorted by id, with a deterministic SHA-256.
+    """Manifest export: six fields per challenge, sorted by id, with a deterministic SHA-256.
 
     The returned list is exactly the list that is hashed, so a consumer can re-hash it.
-    Only the three keys are copied — no other challenge field can leak into the manifest.
+    Only the six keys are copied — no other challenge field can leak into the manifest.
     """
     items = sorted(
-        ({"id": c["id"], "name": c["name"], "status": c["status"]} for c in challenges),
+        (
+            {
+                "id": c["id"],
+                "name": c["name"],
+                "status": c["status"],
+                "category": c["category"],
+                "points": c["points"],
+                "solved_at": c["solved_at"],
+            }
+            for c in challenges
+        ),
         key=lambda c: c["id"],
     )
     canonical = json.dumps(items, sort_keys=True, separators=(",", ":"))

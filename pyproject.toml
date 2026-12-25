@@ -1,4 +1,4 @@
-# © 2026 Strategos Pty Ltd. All rights reserved.
+# © 2026 ShadowStrike. All rights reserved.
 # Aut Viam Inveniam Aut Faciam
 
 [build-system]
@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sarissa"
-version = "1.11.1"
+version = "1.12.0"
 description = "Rapid-access CTF dashboard for digital forensics competitions. by ShadowStrike."
 readme = "README.md"
 license = {text = "Proprietary"}
