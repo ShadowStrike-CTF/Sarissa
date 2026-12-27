@@ -46,8 +46,8 @@ def poligon_client(timeout: float) -> httpx.AsyncClient:
     return httpx.AsyncClient(base_url=POLIGON_URL, timeout=timeout)
 
 
-# Mirrors Poligon 1.3.2 TEMPLATES (src/poligon/core/generate.py). Static copy: Sarissa never imports Poligon.
-PoligonTemplate = Literal["android", "filesystem", "evidence", "browser", "evtx", "ios"]
+# Mirrors Poligon 1.7.1 TEMPLATES (src/poligon/core/generate.py). Static copy: Sarissa never imports Poligon.
+PoligonTemplate = Literal["android", "filesystem", "evidence", "browser", "evtx", "ios", "macos", "ios_apps"]
 
 
 class GenerateRequest(BaseModel):
