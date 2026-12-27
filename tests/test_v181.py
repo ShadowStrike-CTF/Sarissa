@@ -1,4 +1,4 @@
-# Sarissa — v1.8.1: all six Poligon templates in Generate + short-run pts/h display.
+# Sarissa — v1.8.1: all Poligon templates in Generate + short-run pts/h display.
 # Poligon is mocked at the httpx transport layer, as in tests/test_generate.py.
 # © 2026 ShadowStrike. All rights reserved.
 # Aut Viam Inveniam Aut Faciam
@@ -19,7 +19,7 @@ from sarissa.main import GenerateRequest, create_app
 SRC = Path(__file__).resolve().parent.parent / "src" / "sarissa"
 SCENARIO = "6f1c1f4e-9a7e-4a53-8d0b-3c2b1e0f9a11"
 ZIP = b"PK\x05\x06" + b"\x00" * 18  # empty zip archive
-POLIGON_1_3_2_TEMPLATES = ("android", "filesystem", "evidence", "browser", "evtx", "ios")
+POLIGON_TEMPLATES = ("android", "filesystem", "evidence", "browser", "evtx", "ios", "macos", "ios_apps")
 
 
 @pytest.fixture
@@ -54,11 +54,11 @@ def happy(request):
     return httpx.Response(404)
 
 
-def test_allowlist_matches_poligon_1_3_2():
-    assert get_args(GenerateRequest.model_fields["template"].annotation) == POLIGON_1_3_2_TEMPLATES
+def test_allowlist_matches_poligon():
+    assert get_args(GenerateRequest.model_fields["template"].annotation) == POLIGON_TEMPLATES
 
 
-@pytest.mark.parametrize("template", ["browser", "evtx", "ios"])
+@pytest.mark.parametrize("template", ["browser", "evtx", "ios", "macos", "ios_apps"])
 def test_generate_new_templates_proxied(bare_client, poligon, template):
     seen = poligon(happy)
     r = bare_client.post("/api/generate", json={"template": template, "seed": 42, "difficulty": 2})
@@ -71,7 +71,7 @@ def test_generate_new_templates_proxied(bare_client, poligon, template):
 
 def test_unknown_template_still_rejected(bare_client, poligon):
     seen = poligon(happy)
-    for template in ("Browser", "chrome", "evtx ", "iOS", "windows"):
+    for template in ("Browser", "chrome", "evtx ", "iOS", "macOS", "ios-apps", "windows"):
         r = bare_client.post("/api/generate", json={"template": template, "seed": 42, "difficulty": 2})
         assert r.status_code == 422, template
     assert not seen
