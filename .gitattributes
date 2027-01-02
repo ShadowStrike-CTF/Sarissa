@@ -1,2 +1,5 @@
+# Keep LF on every OS: some tests compare exact text.
+* text=auto eol=lf
+
 # Vendored files are hash-pinned (tests/test_vendored.py): keep LF on every OS.
 src/sarissa/_vendor/** text eol=lf
